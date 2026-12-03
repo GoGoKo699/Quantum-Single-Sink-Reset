@@ -16,7 +16,7 @@ There is a real, zero-field nearest-neighbor chain with
 K(T)=(-1)^{N+1}e^{-aT}I.
 ```
 
-Among all static Hermitian one-particle Hamiltonians with the same port strength that give equal loss at $`T`$, the minimum $`\|h\|$ is the unique solution $`W_N(T)\gt B`$ of
+Among all static Hermitian one-particle Hamiltonians with the same port strength that give equal loss at $`T`$, the minimum $`\|h\|`$ is the unique solution $`W_N(T)\gt B`$ of
 
 ```math
 \sum_{j=1}^N\arctan\frac{a}{W_N(T)-y_j}=\frac{\pi}{2}.

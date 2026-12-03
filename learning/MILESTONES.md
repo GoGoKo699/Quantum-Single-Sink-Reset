@@ -66,7 +66,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Use singular values to read the largest and smallest single-particle survival probabilities of $`K(t)`$.
 
-**Prerequisites** [M04](#m04-the-oneparticle-propagator)
+**Prerequisites** [M04](#m04-the-one-particle-propagator)
 
 **Conceptual connection** Singular values answer a finite-time question. Eigenvalues of the dissipative generator describe mode evolution, and nonnormality can complicate the link between the two.
 
@@ -78,7 +78,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Describe a passive mixing with a fresh vacuum mode followed by tracing out that mode. Identify the system amplitudes and the complementary amplitudes in the isometry.
 
-**Prerequisites** [M02](#m02-endpoint-loss-and-its-rate), [M04](#m04-the-oneparticle-propagator)
+**Prerequisites** [M02](#m02-endpoint-loss-and-its-rate), [M04](#m04-the-one-particle-propagator)
 
 **Conceptual connection** Sequential collisions realize the endpoint Lindblad process. Stinespring language also retains a clean comparison with the ideal reset channel.
 
@@ -164,7 +164,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Differentiate the determinant of $`K(t)`$ and use the trace of the generator to obtain $`\prod_j p_j=e^{-\kappa t}`$.
 
-**Prerequisites** [M04](#m04-the-oneparticle-propagator), [M05](#m05-modes-that-survive-the-longest), [M12](#m12-the-complete-reset-design-problem)
+**Prerequisites** [M04](#m04-the-one-particle-propagator), [M05](#m05-modes-that-survive-the-longest), [M12](#m12-the-complete-reset-design-problem)
 
 **Conceptual connection** Hamiltonian control changes the allocation of survival across modes. Its Hermitian generator contributes only a phase to the determinant.
 
@@ -188,7 +188,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Choose a common imaginary part $`-\kappa/(2N)`$ and real parts separated by integer multiples of $`2\pi/T`$.
 
-**Prerequisites** [M04](#m04-the-oneparticle-propagator), [M05](#m05-modes-that-survive-the-longest), [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filledinput-bound)
+**Prerequisites** [M04](#m04-the-one-particle-propagator), [M05](#m05-modes-that-survive-the-longest), [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filled-input-bound)
 
 **Conceptual connection** Common damping shares the sink across modes, while commensurate real frequencies align the coherent phases at the deadline.
 
@@ -236,7 +236,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** If $`K(T)`$ is proportional to a unitary, analyze the invariant blocks of its unitary factor. Use rank-one damping and strict contraction at the deadline to show that just one phase block remains.
 
-**Prerequisites** [M04](#m04-the-oneparticle-propagator), [M05](#m05-modes-that-survive-the-longest), [M13](#m13-the-fixed-product-of-survival-probabilities), [M18](#m18-exact-scalar-attenuation)
+**Prerequisites** [M04](#m04-the-one-particle-propagator), [M05](#m05-modes-that-survive-the-longest), [M13](#m13-the-fixed-product-of-survival-probabilities), [M18](#m18-exact-scalar-attenuation)
 
 **Conceptual connection** Scalar attenuation forces commensurate generator eigenvalues. This converts a target channel property into a necessary spectral packing condition.
 
@@ -260,7 +260,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Convert a small probability of leaving the vacuum into a channel-error upper bound and compare it with the filled-input lower bound at fixed error.
 
-**Prerequisites** [M09](#m09-reading-a-global-error), [M10](#m10-the-reference-in-a-reset-guarantee), [M11](#m11-the-logarithmic-time-window), [M14](#m14-the-filledinput-bound), [M18](#m18-exact-scalar-attenuation), [M20](#m20-the-coherent-norm-frontier)
+**Prerequisites** [M09](#m09-reading-a-global-error), [M10](#m10-the-reference-in-a-reset-guarantee), [M11](#m11-the-logarithmic-time-window), [M14](#m14-the-filled-input-bound), [M18](#m18-exact-scalar-attenuation), [M20](#m20-the-coherent-norm-frontier)
 
 **Conceptual connection** The two bounds yield the same leading $`N\ln N/\kappa`$ time even when the comparator can vary its passive Hamiltonian in time.
 
@@ -296,7 +296,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Purify a distribution of singular-basis occupation configurations using complementary labels on the reference. Resolve the output difference into blocks indexed by the lost set.
 
-**Prerequisites** [M07](#m07-fermionic-occupation-sectors), [M08](#m08-the-fully-occupied-input), [M10](#m10-the-reference-in-a-reset-guarantee), [M23](#m23-the-referenceaware-upper-profile)
+**Prerequisites** [M07](#m07-fermionic-occupation-sectors), [M08](#m08-the-fully-occupied-input), [M10](#m10-the-reference-in-a-reset-guarantee), [M23](#m23-the-reference-aware-upper-profile)
 
 **Conceptual connection** Each block compares a loss amplitude with its matching ideal reset contribution. Complementary labels keep the total system-reference filling fixed while preserving the relevant coherences.
 
@@ -308,7 +308,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Use the filled input to bound total survival for any competitive strategy. Set aside unusually large survival probabilities and use the determinant to bound the sum of the remaining ones.
 
-**Prerequisites** [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filledinput-bound), [M22](#m22-the-cutoff-coordinate), [M24](#m24-the-complementary-reference-witness)
+**Prerequisites** [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filled-input-bound), [M22](#m22-the-cutoff-coordinate), [M24](#m24-the-complementary-reference-witness)
 
 **Conceptual connection** On the remaining modes the distributions of input and loss occupations approach one another. Their small difference permits a lower bound governed by the ratio of coherent overlap to total probability.
 
@@ -320,7 +320,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Combine the reference-aware upper bound and the complementary reference witness to obtain the limiting error $`\sqrt{1-e^{-\lambda}}`$ at the fixed offset.
 
-**Prerequisites** [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M22](#m22-the-cutoff-coordinate), [M23](#m23-the-referenceaware-upper-profile), [M25](#m25-comparing-unequal-survival-profiles)
+**Prerequisites** [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M22](#m22-the-cutoff-coordinate), [M23](#m23-the-reference-aware-upper-profile), [M25](#m25-comparing-unequal-survival-profiles)
 
 **Conceptual connection** The tuned static chain attains the profile under a sufficient coherent norm cap. The lower profile applies to the broader deterministic passive class with the same integrated sink action.
 
@@ -332,7 +332,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Use the perturbation comparison for propagators to distinguish two sufficient precision bounds, one for the leading time and a stronger one for the cutoff profile.
 
-**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M04](#m04-the-oneparticle-propagator), [M18](#m18-exact-scalar-attenuation), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile)
+**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M04](#m04-the-one-particle-propagator), [M18](#m18-exact-scalar-attenuation), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile)
 
 **Conceptual connection** A stability estimate concerns the implemented Hamiltonian and its finite-time loss. Exact commensurability describes the ideal design.
 
@@ -344,7 +344,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Explain how spatially patterned coherent hopping replaces the bulk dephasing used in another single-sink architecture while keeping the endpoint loss available continuously.
 
-**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M14](#m14-the-filledinput-bound), [M17](#m17-zero-fields-and-bounded-couplings), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time)
+**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M14](#m14-the-filled-input-bound), [M17](#m17-zero-fields-and-bounded-couplings), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time)
 
 **Conceptual connection** A homogeneous chain, a dephased chain, and an engineered coherent chain can have different reset times even when the sink hardware is the same. Each comparison depends on which controls are available.
 
@@ -368,7 +368,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Understanding target** Explain the chain from the one-particle loss isometry to the determinant bound, inverse spectral synthesis, full-channel cutoff, and coupling-precision guarantee.
 
-**Prerequisites** [M12](#m12-the-complete-reset-design-problem), [M14](#m14-the-filledinput-bound), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian), [M28](#m28-comparing-autonomous-reset-mechanisms), [M29](#m29-what-finite-checks-establish)
+**Prerequisites** [M12](#m12-the-complete-reset-design-problem), [M14](#m14-the-filled-input-bound), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian), [M28](#m28-comparing-autonomous-reset-mechanisms), [M29](#m29-what-finite-checks-establish)
 
 **Conceptual connection** A fixed loss port sets a geometric-mean survival constraint. Static coherent design attains equal attenuation within an explicit norm cost, giving an operational reset theorem with stated hardware and reference assumptions.
 
