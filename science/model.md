@@ -21,7 +21,7 @@ The vacuum is $`|\Omega\rangle=|0\rangle^{\otimes N}`$ in the occupation basis. 
 
 ```math
 d_N(t)=\frac12\|\Phi_t-\mathcal R\|_\diamond,
-\qquad \mathcal R(X)=\operatorname{Tr}(X)|\Omega\rangle\langle\Omega|.
+\qquad \mathcal R(X)=\mathrm{Tr}(X)|\Omega\rangle\langle\Omega|.
 ```
 
 Equivalently, optimize the half trace distance of the joint register–reference output to the vacuum tensored with the original reference marginal. We use ordinary spin tensor factors and the usual diamond norm. A reference is used to define the test and is unavailable to the reset device.
@@ -32,7 +32,7 @@ The one-particle contraction $`K(t)`$ solves
 \dot K(t)=\bigl(-i h(t)-\tfrac\kappa2P\bigr)K(t),\qquad K(0)=I.
 ```
 
-Its squared singular values are called survival probabilities. Loss is **isotropic at time $`t`$** if these (N) probabilities coincide. In that case their common value is $`e^{-\kappa t/N}`$. This statement describes equal attenuation for arbitrary one-particle inputs. The [full spin channel](complete-reset.md) specifies what that implies for many-body inputs and coherences.
+Its squared singular values are called survival probabilities. Loss is **isotropic at time $`t`$** if these $`N`$ probabilities coincide. In that case their common value is $`e^{-\kappa t/N}`$. This statement describes equal attenuation for arbitrary one-particle inputs. The [full spin channel](complete-reset.md) specifies what that implies for many-body inputs and coherences.
 
 ## The two optimizations
 
