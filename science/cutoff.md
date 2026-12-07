@@ -18,6 +18,8 @@ The smallest half-diamond distance to vacuum replacement over deterministic numb
 
 The infimum may include arbitrary prescribed time dependence and arbitrary hopping geometry. The static nearest-neighbor chain attains the same limit under any fixed one-particle norm cap $`W\gt \kappa/\pi`$. For each selected deadline, its revival has squared survival $`p_i=\lambda/N`$ for every singular mode. The [dilation upper bound](complete-reset.md#finite-time-lower-and-upper-bounds) then gives $`d(\Phi_{t_N})\le\sqrt{1-(1-\lambda/N)^N}`$. The limit here concerns the optimum at a specified deadline. The achieving static couplings are designed for that deadline.
 
+The [weak-coupling cutoff](weak-coupling-reset.md) gives the corresponding optimum over static Hamiltonians when the coherent norm cap is below $`\kappa/\pi`$. It uses the reference witness below with a separate bound on singular survivals.
+
 The converse uses a reference to probe coherences between register occupations. At a scalar revival the filled-state vacuum test gives only the error $`1-(1-\lambda/N)^N`$, which tends to $`1-e^{-\lambda}`$.
 
 ## Reference witness

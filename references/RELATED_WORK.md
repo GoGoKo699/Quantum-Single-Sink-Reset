@@ -14,6 +14,10 @@ Zhan and coauthors connect the non-Hermitian spectrum of quasi-free generators t
 
 Vernier analyzes cutoff in open quadratic fermion chains with dissipators in the bulk. The [cutoff here](../science/cutoff.md) is a complete-channel optimization at fixed action of one continuously active endpoint sink. Its lower bound uses an explicit reference purifying occupation statistics in singular modes. [Vernier, *Mixing times and cutoffs in open quadratic fermionic systems*](https://arxiv.org/abs/2004.11788)
 
+## Strong loss and resonance widths
+
+Celardo and Kaplan study resonance-width redistribution and transmission through one-dimensional potential barriers using a non-Hermitian Hamiltonian. The separation into broad and long-lived modes is inherited physics. In the [weak-coupling reset](../science/weak-coupling-reset.md) result, the coherent operator-norm cap limits the total width available to the narrow modes. The new quantity is the exact effective rate for whole-register, reference-aware reset optimized over all static Hamiltonians under a fixed single-sink norm cap. [Celardo and Kaplan, *Superradiance transition in one-dimensional nanostructures*](https://arxiv.org/abs/0901.0305)
+
 ## Noise-assisted reset
 
 **Noise-Assisted Fermionic Reset** attains the same elapsed-time order with one boundary sink, uniform hopping and weak distributed dephasing. It also obtains a cubic lower bound at fixed error for that specific uniform chain when the dephasing is removed. The present work uses its filled-state determinant bound. The mechanism for reaching the bound here is static nonuniform hopping. The extra conclusions are the optimal time coefficient and cutoff against deterministic passive controls and the exact coherent norm for a scalar revival. [Noise-Assisted Fermionic Reset](https://github.com/GoGoKo699/Noise-Assisted-Fermionic-Reset/tree/966a4024b1bee9a8583c98aa501cdf62b9e8389a)

@@ -31,6 +31,10 @@ the research references.
 Watrous supplies the state and channel formalism. The project supplies the
 Jordan–Wigner representation, the vacuum-collision dilation of the spin
 process, the inverse spectral design, and the proof of its reset profile.
+The [weak-coupling extension](../science/weak-coupling-reset.md) uses the same
+channel-distance argument for unequal attenuation. Follow the singular-basis
+analysis in §§1.1.2–1.1.3 and compare the product of eigenvalue moduli with
+the product of leading singular values before applying the reference witness.
 
 ## Notation and the physical task
 

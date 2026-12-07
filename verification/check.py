@@ -8,22 +8,23 @@ from scipy.optimize import brentq
 from scipy.stats import binom
 
 
-def inverse_jacobi(energies, kappa):
-    """Recover a real Jacobi matrix from real pole positions and total loss."""
+def inverse_jacobi(energies, kappa, widths=None):
+    """Recover a real Jacobi matrix from damped poles with the given total loss."""
     size = len(energies)
     total_width = kappa / 2
-    width = total_width / size
+    if widths is None:
+        widths = np.full(size, total_width / size)
 
     def phase(position):
-        return np.arctan2(width, position - energies).sum()
+        return np.arctan2(widths, position - energies).sum()
 
     limit = np.max(np.abs(energies)) + 2 * total_width
     poles = np.array([
-        brentq(lambda position: phase(position) - np.pi * (index + 0.5), -limit, limit)
+        brentq(lambda position: phase(position) - np.pi * (index + 0.5), -limit, limit, xtol=5e-16)
         for index in range(size - 1, -1, -1)
     ])
     differences = poles[:, None] - energies
-    slope = (width / (width**2 + differences**2)).sum(axis=1)
+    slope = (widths / (widths**2 + differences**2)).sum(axis=1)
     weights = 1 / (total_width * slope)
     np.testing.assert_allclose(weights.sum(), 1, atol=1e-10)
 
@@ -272,11 +273,61 @@ def check_cutoff_witness():
     print(f"12 cutoff witnesses through N=32768, largest final profile gap {final_gap:.3f}")
 
 
+def check_subthreshold_design():
+    kappa = 1.0
+    gamma = kappa / 2
+    largest_error = 0.0
+    for cap, parameter in [(0.08, 0.7), (0.12, 1.0), (0.18, 1.1)]:
+        effective = brentq(
+            lambda width: width / cap + np.arctan((gamma - width) / cap) - np.pi / 2,
+            0,
+            gamma,
+        )
+        for size in [8, 16, 64, 128]:
+            deadline = size * np.log(size / parameter) / (2 * effective)
+            narrow_energies = 2 * np.pi / deadline * (np.arange(size - 1) - (size - 2) / 2)
+            assert np.max(np.abs(narrow_energies)) < cap
+
+            def edge_phase(narrow_total):
+                broad_phase = np.arctan((gamma - narrow_total) / cap)
+                narrow_phases = np.arctan((narrow_total / (size - 1)) / (cap - narrow_energies))
+                return broad_phase + narrow_phases.sum()
+
+            narrow_total = brentq(lambda width: edge_phase(width) - np.pi / 2, 0, gamma)
+            narrow_width = narrow_total / (size - 1)
+            broad_width = gamma - narrow_total
+            widths = np.r_[np.full(size - 1, narrow_width), broad_width]
+            hamiltonian = inverse_jacobi(np.r_[narrow_energies, 0], kappa, widths)
+            np.testing.assert_allclose(np.diag(hamiltonian), 0, atol=2e-11)
+            np.testing.assert_allclose(np.linalg.norm(hamiltonian, ord=2), cap, atol=2e-11, rtol=0)
+
+            port = np.eye(size)[:, 0]
+            broad_vector = np.linalg.solve(-1j * broad_width * np.eye(size) - hamiltonian, port)
+            projection = np.outer(broad_vector, broad_vector) / np.dot(broad_vector, broad_vector)
+            numerator = narrow_energies**2 + (broad_width + narrow_width)**2
+            denominator = narrow_energies**2 + (broad_width - narrow_width)**2
+            projection_norm = np.exp(0.5 * np.log(numerator / denominator).sum())
+            np.testing.assert_allclose(np.linalg.norm(projection, ord=2), projection_norm, atol=2e-10)
+
+            propagator = expm(deadline * one_particle_generator(hamiltonian, kappa))
+            revival = np.exp((-1j * narrow_energies[0] - narrow_width) * deadline)
+            expected = revival * (np.eye(size) - projection) + np.exp(-broad_width * deadline) * projection
+            error = np.linalg.norm(propagator - expected, ord=2)
+            largest_error = max(largest_error, error)
+            assert error < 5e-10
+
+            probabilities = np.linalg.svd(propagator, compute_uv=False)**2
+            np.testing.assert_allclose(probabilities[1:-1], abs(revival)**2, atol=2e-10, rtol=0)
+
+    print(f"12 unequal-width inverse designs through N=128, largest revival error {largest_error:.2e}")
+
+
 def main():
     check_static_design()
     check_norm_and_perturbations()
     check_full_channels_and_references()
     check_cutoff_witness()
+    check_subthreshold_design()
 
 
 if __name__ == "__main__":

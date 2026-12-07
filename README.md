@@ -1,8 +1,8 @@
 # Quantum Single-Sink Reset
 
-**How fast can one lossy endpoint reset a whole quantum register?** A static nearest-neighbor XX chain can reach the optimal time by distributing loss equally across its modes. Run the engineered chain with one continuously active vacuum sink. At a chosen deadline the amplitude propagator is a scalar times the identity, so every mode has the same survival probability.
+**How fast can one lossy endpoint reset a whole quantum register?** An engineered nearest-neighbor XX chain reaches the optimal reset time with one continuously active vacuum sink. Above a threshold in coherent coupling strength it gives every mode the same attenuation. Below the threshold, one mode takes a finite share of the available decay and the other modes attenuate together at a slower rate.
 
-Let $`\kappa`$ be the endpoint occupation-decay rate. At fixed half-diamond error $`0\lt\epsilon\lt1`$, the optimal reset time for $`N`$ spins is
+Let $`\kappa`$ be the endpoint occupation-decay rate. With sufficient coherent strength, at fixed half-diamond error $`0\lt\epsilon\lt1`$, the optimal reset time for $`N`$ spins is
 
 ```math
 t_N^*(\epsilon)=\frac{N}{\kappa}
@@ -12,9 +12,19 @@ t_N^*(\epsilon)=\frac{N}{\kappa}
 
 The lower bound allows deterministic time-dependent number-conserving quadratic controls with the same single sink. Static couplings on a path achieve it with a fixed one-particle norm cap $`W\gt\kappa/\pi`$. The half-diamond error includes inputs entangled with an external reference.
 
+For a fixed weaker cap $`0\lt W\lt\kappa/\pi`$, the same sharp cutoff holds among static Hamiltonians with $`\kappa`$ in the time formula replaced by the effective rate $`2c`$, where
+
+```math
+\frac{c}{W}+\arctan\frac{\kappa/2-c}{W}=\frac{\pi}{2},
+\qquad 0\lt c\lt\kappa/2.
+```
+
+In the strong-loss limit the effective rate is asymptotic to $`4W^2/\kappa`$. Increasing the sink strength at fixed weak hopping slows complete reset. The limiting error profile remains $`\sqrt{1-e^{-\lambda}}`$ at time $`N\ln(N/\lambda)/(2c)`$.
+
 | Result | What determines it |
 |---|---|
 | [Optimal reset cutoff](science/cutoff.md) | At time $`N\ln(N/\lambda)/\kappa`$ for fixed $`\lambda\gt0`$, the optimal error tends to $`\sqrt{1-e^{-\lambda}}`$. A number-conserving reference witness gives the matching lower bound. |
+| [Cutoff with weaker coherent coupling](science/weak-coupling-reset.md) | An engineered broad mode and a narrow revival recover the sharp reference-aware profile below the equal-attenuation norm threshold. |
 | [Exact norm for equal attenuation](science/static-design.md) | The minimum one-particle Hamiltonian norm at a given exact attenuation time is attained by a real, zero-field path with equally spaced real parts of the dissipative eigenvalues. |
 | [Coupling precision](science/precision.md) | For a fixed norm-to-loss ratio, coherent errors of norm $`o(\kappa/N)`$ preserve the leading time. Errors of norm $`o(\kappa/(N\ln N))`$ preserve the cutoff for the repeated-revival design. |
 
