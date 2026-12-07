@@ -34,11 +34,13 @@ The one-particle contraction $`K(t)`$ solves
 
 Its squared singular values are called survival probabilities. Loss is **isotropic at time $`t`$** if these $`N`$ probabilities coincide. In that case their common value is $`e^{-\kappa t/N}`$. This statement describes equal attenuation for arbitrary one-particle inputs. The [full spin channel](complete-reset.md) specifies what that implies for many-body inputs and coherences.
 
-## The two optimizations
+## Reset time and coherent strength
 
-Fix $`\kappa\gt0`$ and $`W\gt\kappa/\pi`$ as $`N\to\infty`$. At a requested deadline we may choose a static chain subject to the cap $`W`$. The candidate chain may depend on $`N`$ and on the deadline. A single design at a fixed spectral bandwidth also gives the same leading reset time for every fixed error through periodic scalar revivals.
+Fix $`\kappa\gt0`$ and a norm cap $`W\gt0`$ as $`N\to\infty`$. At a requested deadline we may choose a static chain subject to that cap. The candidate chain may depend on $`N`$ and on the deadline. Above the coherent norm threshold, a single design at a fixed spectral bandwidth also gives the same leading reset time for every fixed error through periodic scalar revivals.
 
-- **Reset error versus time.** At $`t_N(\lambda)=N\ln(N/\lambda)/\kappa`$ with fixed $`\lambda\gt0`$, the best complete-channel error converges to $`\sqrt{1-e^{-\lambda}}`$. The lower bound holds uniformly over the broader deterministic quadratic control class. A single static nearest-neighbor chain designed for this deadline attains the limit. See [Cutoff](cutoff.md).
+- **Reset error versus time.** At $`t_N(\lambda)=N\ln(N/\lambda)/\kappa`$ with fixed $`\lambda\gt0`$, the best complete-channel error converges to $`\sqrt{1-e^{-\lambda}}`$. The lower bound holds uniformly over the broader deterministic quadratic control class. A single static nearest-neighbor chain designed for this deadline attains the limit when $`W\gt\kappa/\pi`$. See [Cutoff](cutoff.md).
 - **Coherent norm versus isotropy time.** For $`N\ge2`$ and a specified finite deadline, an equally spaced real spectrum minimizes the one-particle Hamiltonian norm needed for exact isotropic attenuation with a static rank-one sink. The theorem compares all static Hermitian one-particle matrices and gives the attaining chain. See [Static design](static-design.md).
 
-The finite-time norm threshold concerns exact isotropy. The reset time statement for a fixed cap above $`\kappa/\pi`$ does not settle the optimal large-register reset law for smaller caps. The [precision analysis](precision.md) gives sufficient error bounds for calibrated hopping and onsite perturbations.
+- **Reset with weaker coherent control.** For $`0\lt W\lt\kappa/\pi`$, the best static complete-channel error has the same limiting profile at the slower time $`N\ln(N/\lambda)/(2c)`$. The converse allows any static Hermitian hopping matrix under the cap. The attaining design is a zero-field path. See [Weak-coupling reset](weak-coupling-reset.md).
+
+The [precision analysis](precision.md) gives sufficient error bounds for calibrated hopping and onsite perturbations of the scalar-revival design.

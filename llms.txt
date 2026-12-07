@@ -9,6 +9,7 @@
 - [Static design](science/static-design.md) gives the inverse spectral construction and exact norm threshold for equal attenuation at a specified time.
 - [Complete-reset proof](science/complete-reset.md) gives the Fock dilation in ordinary spin tensor factors, the determinant lower bound, and the reference-aware upper bound.
 - [Cutoff proof](science/cutoff.md) derives the reference witness and the matching lower bound for arbitrary deterministic time-dependent quadratic hopping.
+- [Weak-coupling reset](science/weak-coupling-reset.md) gives the exact effective rate and static cutoff below the norm threshold for equal attenuation.
 - [Precision](science/precision.md) distinguishes the error needed to retain leading reset time from the stronger error needed to retain the cutoff.
 - [Related work](references/RELATED_WORK.md) records the inherited mathematics, previous models and scientific scope.
 
@@ -18,4 +19,4 @@
 - [30 milestones](learning/MILESTONES.md) gives the shared learning path.
 - [Finite checks](verification/README.md) gives installation, commands, and coverage.
 
-The occupation-loss rate κ is twice the endpoint amplitude-loss rate. Keep exact isotropy, optimal asymptotic half-diamond error, and finite-size verification separate. The optimality theorem compares deterministic number-conserving quadratic controls. The norm threshold is for obtaining exact isotropy at a finite deadline.
+The occupation-loss rate κ is twice the endpoint amplitude-loss rate. Keep exact isotropy, optimal asymptotic half-diamond error, and finite-size verification separate. The unrestricted cutoff theorem compares deterministic number-conserving quadratic controls. The low-norm cutoff theorem compares static controls under the same one-particle norm cap.

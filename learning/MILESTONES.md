@@ -250,9 +250,9 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M15](#m15-choosing-damped-eigenvalues), [M16](#m16-reconstructing-the-tridiagonal-chain), [M17](#m17-zero-fields-and-bounded-couplings), [M19](#m19-the-constraint-imposed-by-one-sink)
 
-**Conceptual connection** The two-spin example gives the finite-time formula explicitly. In larger chains the norm floor applies to exact isotropy and leaves subfloor approximate reset a separate question.
+**Conceptual connection** The two-spin example gives the finite-time formula explicitly. Below the norm floor for exact isotropy, a bound on the total width of the narrow eigenmodes controls how much approximate reset is possible.
 
-**Canonical sources** [Static spectral design](../science/static-design.md) · [Watrous bridge](WATROUS_BRIDGE.md)
+**Canonical sources** [Static spectral design](../science/static-design.md) · [Weak-coupling phase bound](../science/weak-coupling-reset.md#a-phase-bound-on-the-slow-modes) · [Watrous bridge](WATROUS_BRIDGE.md)
 
 ### M21 The leading reset time
 
@@ -306,13 +306,13 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Central question** Can a different allocation beat the cutoff even though it cannot improve the leading time?
 
-**Understanding target** Use the filled input to bound total survival for any competitive strategy. Set aside unusually large survival probabilities and use the determinant to bound the sum of the remaining ones.
+**Understanding target** Use the filled input to bound total survival for any competitive strategy. Set aside unusually large survival probabilities and use the determinant to bound the sum of the remaining ones. Below the coherent norm threshold, use a product bound from an exterior power of the propagator instead of the full determinant.
 
 **Prerequisites** [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filled-input-bound), [M22](#m22-the-cutoff-coordinate), [M24](#m24-the-complementary-reference-witness)
 
 **Conceptual connection** On the remaining modes the distributions of input and loss occupations approach one another. Their small difference permits a lower bound governed by the ratio of coherent overlap to total probability.
 
-**Canonical sources** [Cutoff](../science/cutoff.md)
+**Canonical sources** [Cutoff](../science/cutoff.md) · [Weak-coupling converse](../science/weak-coupling-reset.md#from-pole-widths-to-the-complete-channel-converse)
 
 ### M26 The optimal cutoff profile
 
@@ -322,9 +322,9 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M22](#m22-the-cutoff-coordinate), [M23](#m23-the-reference-aware-upper-profile), [M25](#m25-comparing-unequal-survival-profiles)
 
-**Conceptual connection** The tuned static chain attains the profile under a sufficient coherent norm cap. The lower profile applies to the broader deterministic passive class with the same integrated sink action.
+**Conceptual connection** When the coherent norm cap is above threshold, exact isotropy attains the profile and the converse allows time-dependent controls. Below threshold, identify the slower deadline from the effective rate and show how a broad pole and narrow revival recover the same profile for the static problem.
 
-**Canonical sources** [Cutoff](../science/cutoff.md)
+**Canonical sources** [Cutoff](../science/cutoff.md) · [Weak-coupling reset](../science/weak-coupling-reset.md)
 
 ### M27 Precision in the coherent Hamiltonian
 
@@ -370,6 +370,6 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M12](#m12-the-complete-reset-design-problem), [M14](#m14-the-filled-input-bound), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian), [M28](#m28-comparing-autonomous-reset-mechanisms), [M29](#m29-what-finite-checks-establish)
 
-**Conceptual connection** A fixed loss port sets a geometric-mean survival constraint. Static coherent design attains equal attenuation within an explicit norm cost, giving an operational reset theorem with stated hardware and reference assumptions.
+**Conceptual connection** A fixed loss port sets a geometric-mean survival constraint. Static coherent design attains equal attenuation within an explicit norm cost. Below that cost, quantify how concentrating decay in one mode leaves a smaller rate for the modes that control complete reset.
 
-**Canonical sources** [Model](../science/model.md) · [Complete reset](../science/complete-reset.md) · [Static spectral design](../science/static-design.md) · [Cutoff](../science/cutoff.md) · [Coupling precision](../science/precision.md)
+**Canonical sources** [Model](../science/model.md) · [Complete reset](../science/complete-reset.md) · [Static spectral design](../science/static-design.md) · [Cutoff](../science/cutoff.md) · [Weak-coupling reset](../science/weak-coupling-reset.md) · [Coupling precision](../science/precision.md)

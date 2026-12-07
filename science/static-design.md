@@ -83,6 +83,6 @@ Since $`\arctan v\leq v`$ for $`v\geq0`$, the norm obeys
 W_N(T)\leq B+\frac{\kappa}{\pi}.
 ```
 
-At fixed $`N\geq2`$, a finite $`T`$ yields a strictly larger norm than $`a\cot(\pi/(2N))`$. This follows by strict convexity of $`f`$ and the nonzero frequency spacing. The norm approaches that value as $`T\to\infty`$ and the frequencies tend to zero. The limiting floor in $`N`$ is $`\kappa/\pi`$. This threshold concerns exact equal loss at a prescribed time. Optimal approximate reset at smaller norm remains open.
+At fixed $`N\geq2`$, a finite $`T`$ yields a strictly larger norm than $`a\cot(\pi/(2N))`$. This follows by strict convexity of $`f`$ and the nonzero frequency spacing. The norm approaches that value as $`T\to\infty`$ and the frequencies tend to zero. The limiting floor in $`N`$ is $`\kappa/\pi`$. This threshold concerns exact equal loss at a prescribed time. The optimal large-register reset at a smaller fixed norm uses a different spectrum. See [Weak-coupling reset](weak-coupling-reset.md).
 
 At any fixed norm cap $`W\gt \kappa/\pi`$, one can choose a fixed positive bandwidth margin and build a chain with revival period proportional to $`N`$. One can also hit an exact cutoff time by using an integer number of such periods, as described in the [precision analysis](precision.md). The [complete-reset proof](complete-reset.md) explains how equal loss controls the error on the full register and its reference.
