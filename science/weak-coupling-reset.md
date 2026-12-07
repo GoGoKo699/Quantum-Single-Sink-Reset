@@ -32,7 +32,7 @@ At fixed $`W`$, increasing $`\kappa`$ above $`\pi W`$ decreases $`c`$. In the st
 
 Write $`M=h-i\gamma P_1`$ and its eigenvalues as $`z_j=y_j-ia_j`$, with algebraic multiplicity. The imaginary parts obey $`a_j\ge0`$ and $`\sum_j a_j=\gamma`$. A real eigenvalue has an eigenvector orthogonal to $`P_1`$, which preserves a one-particle input forever and gives reset error one. For a nontrivial reset guarantee assume all $`a_j\gt0`$. For $`N\ge2`$ we then have $`|y_j|\lt W`$. Indeed, a state with expectation $`\pm W`$ for $`h`$ must belong to that eigenspace of $`h`$. To be an eigenvector of $`M`$ with positive damping it would also have to span the port, which would leave the orthogonal complement dark.
 
-Let $`F(z)=\prod_j(z-z_j)`$. By the rank-one determinant identity its real part on the real line is $`\det(zI-h)`$. The decreasing unwrapped phase of $`F(x)`$ is $`\sum_j\operatorname{atan2}(a_j,x-y_j)`$. The extreme roots of the real part occur at phase $`\pi/2`$ and $`(N-1/2)\pi`$. The norm cap therefore gives
+Let $`F(z)=\prod_j(z-z_j)`$. By the rank-one determinant identity its real part on the real line is $`\det(zI-h)`$. The decreasing unwrapped phase of $`F(x)`$ is $`\sum_j\mathrm{atan2}(a_j,x-y_j)`$. The extreme roots of the real part occur at phase $`\pi/2`$ and $`(N-1/2)\pi`$. The norm cap therefore gives
 
 ```math
 \sum_j\arctan\frac{a_j}{W-y_j}\le\frac{\pi}{2},
@@ -89,7 +89,7 @@ The projection can be nonorthogonal. Its norm remains bounded as $`N`$ grows. To
 =\prod_{j=1}^{N-1}\sqrt{\frac{y_j^2+(A+a)^2}{y_j^2+(A-a)^2}}.
 ```
 
-For the middle equality, $`1+i\gamma m_h(z)=2F(z)/(F(z)+F^\#(z))`$ and $`\operatorname{Im}m_h(z_0)=1/\gamma`$. The last product is at most $`[(A+a)/(A-a)]^{N-1}=O(1)`$, since $`A`$ tends to a positive constant and $`a=O(1/N)`$.
+For the middle equality, $`1+i\gamma m_h(z)=2F(z)/(F(z)+F^\#(z))`$ and $`\mathrm{Im}m_h(z_0)=1/\gamma`$. The last product is at most $`[(A+a)/(A-a)]^{N-1}=O(1)`$, since $`A`$ tends to a positive constant and $`a=O(1/N)`$.
 
 The squared singular values of $`K`$ equal $`|v|^2`$ except in at most two directions, because $`K^\dagger K-|v|^2 I`$ has range in the span of the ranges of $`P_0`$ and $`P_0^\dagger`$. The exceptional values are $`O(|v|^2)`$ by the projection bound. Since $`b^2\ln N=o(1)`$, $`|v|^2=(\lambda/N)(1+o(1))`$. It follows that $`\prod_j(1-p_j)\to e^{-\lambda}`$. The [complete-channel upper bound](complete-reset.md#finite-time-lower-and-upper-bounds) gives the matching half-diamond error. Monotonicity in time and continuity of the limiting curve give the fixed-error expansion.
 
