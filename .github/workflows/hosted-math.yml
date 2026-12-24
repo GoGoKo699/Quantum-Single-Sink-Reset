@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'c891e6c46ad5e2c0f8c5ecd19e74e1cd0a4ca985'
+      CAPTURE_REVISION: '4330769d023cc644891057f31512bacb7333274b'
       PROOF_PAGE: 'science/switched-reset.md'
     steps:
       - name: Check out validation helper source
