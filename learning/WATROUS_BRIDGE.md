@@ -28,9 +28,7 @@ the research references.
 | Whole-register channel error | The channel-discrimination experiment and the completely bounded trace norm. | [§§3.3.1–3.3.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) |
 | Comparing two distributions of lost excitations | Relative entropy as a quantitative measure of the difference between classical distributions. | [§§5.1.1–5.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf) |
 
-Watrous supplies the state and channel formalism. The project supplies the
-Jordan–Wigner representation, the vacuum-collision dilation of the spin
-process, the inverse spectral design, and the proof of its reset profile.
+Watrous supplies the state and channel formalism. The project applies the Jordan–Wigner representation and inverse spectral theory to reset. It develops the vacuum-collision dilation, the switched protocol and the proofs of the reset laws.
 The [weak-coupling extension](../science/weak-coupling-reset.md) uses the same
 channel-distance argument for unequal attenuation. Follow the singular-basis
 analysis in §§1.1.2–1.1.3 and compare the product of eigenvalue moduli with
@@ -140,3 +138,28 @@ condition, and a perturbation argument tracks the effect of errors in
 the designed Hamiltonian.
 [Static spectral design](../science/static-design.md) ·
 [Coupling precision](../science/precision.md)
+
+## A pulse that clears one site
+
+Return to the two-spin example with $`\kappa=2`$ and $`J=\sqrt5/2`$. The two damped eigenfrequencies differ by two. The amplitude left on the second site from an excitation starting there is
+
+```math
+A_{22}(t)=e^{-t/2}(\cos t+\tfrac12\sin t).
+```
+
+Its first zero is $`s=\pi-\arctan 2`$. At this time the incoming excitation has either left through the sink or moved to the port. If the port was occupied as well, it still contributes an amplitude to the outgoing site. The [switched protocol](../science/switched-reset.md#above-threshold) tracks this term between visits. A decay interval of duration $`d`$ multiplies a port amplitude by $`e^{-d}`$. A typical interior input reaches the port through one pulse and leaves through another. The two transfers contribute a combined squared factor $`e^{-2s}`$ before accounting for the decay interval.
+
+On sites 2 through 5, the two routing layers exchange first the pairs (2,3) and (4,5), then (3,4). A label starting at site 2 moves to 4, then 5, then 3 and back to 2 under successive applications. Every label visits once before the cycle repeats. The two layers take a total of $`\pi/J`$ in each gap. The example illustrates why the available waiting time must be checked even though the sink never turns off.
+
+## Why keeping track of directions matters
+
+Use Watrous §§1.1.2–1.1.3 on singular values. Suppose a two-dimensional propagator has one singular value equal to one and the other equal to $`e^{-2L}`$. A second propagator contracts both directions by $`e^{-L}`$. They have the same determinant, but only the second suppresses every input. If each direction receives credit for at most $`L`$ units of logarithmic attenuation, the first earns $`L`$ and the second $`2L`$. This is the quantity used in the [critical delay argument](../science/critical-delay.md#limit-the-credit-given-to-one-direction).
+
+To see where the changing directions enter, let $`x`$ be an initial mode orthogonal to the port $`p(0)`$. The identity
+
+```math
+\langle(K^\dagger)^{-1}p(0),Kx\rangle
+=\langle p(0),x\rangle=0
+```
+
+identifies a normal to the evolved subspace. Following this normal reveals how much decay the other modes can receive. At critical damping, keeping that rate large restricts how fast the projected port direction can turn. This is the extra information the full determinant misses. [Moving subspace](../science/switched-reset.md#a-moving-subspace-bounds-every-control) · [Milestones 28–30](MILESTONES.md#m28-switched-exchange-on-a-path)

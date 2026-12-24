@@ -3,6 +3,7 @@
 from itertools import combinations
 
 import numpy as np
+from scipy.integrate import solve_ivp
 from scipy.linalg import expm
 from scipy.optimize import brentq
 from scipy.stats import binom
@@ -66,10 +67,10 @@ def spin_generator(hamiltonian, kappa):
             mode = np.kron(mode, factor)
         modes.append(mode)
 
-    many_body = sum(
-        hamiltonian[row, column] * modes[row].T @ modes[column]
-        for row, column in zip(*np.nonzero(hamiltonian))
-    )
+    # An idle interval still has a matrix-valued zero Hamiltonian.
+    many_body = np.zeros((2**size, 2**size), dtype=complex)
+    for row, column in zip(*np.nonzero(hamiltonian)):
+        many_body += hamiltonian[row, column] * modes[row].T @ modes[column]
     jump = np.sqrt(kappa) * modes[0]
     rate = jump.T @ jump
     identity = np.eye(2**size)
@@ -322,12 +323,165 @@ def check_subthreshold_design():
     print(f"12 unequal-width inverse designs through N=128, largest revival error {largest_error:.2e}")
 
 
+def routed_path(size, kappa, cap, pulse, gap, outside):
+    """Evolve the actual path, including sink loss during the two swap layers."""
+    identity = np.eye(size)
+    idle = np.zeros((size, size))
+    pair = idle.copy()
+    pair[0, 1] = pair[1, 0] = cap
+    layer_time = np.pi / (2 * cap)
+    assert gap >= 2 * layer_time
+    layers = []
+    for first in (1, 2):
+        layer = idle.copy()
+        for site in range(first, size - 1, 2):
+            layer[site, site + 1] = layer[site + 1, site] = cap
+        layers.append((layer, layer_time))
+    stages = [(idle, outside)]
+    for j in range(size - 1):
+        stages.append((pair, pulse))
+        if j < size - 2:
+            stages.extend(layers)
+            stages.append((idle, gap - 2 * layer_time))
+    stages.append((idle, outside))
+
+    propagator = identity
+    channel = np.eye(4**size) if size == 3 else None
+    for h, time in stages:
+        assert np.linalg.norm(h, 2) <= cap + 2e-12
+        propagator = expm(time * one_particle_generator(h, kappa)) @ propagator
+        if channel is not None:
+            channel = expm(time * spin_generator(h, kappa)) @ channel
+    if channel is not None:
+        lifted = superoperator(fock_loss_kraus(propagator))
+        np.testing.assert_allclose(lifted, channel, atol=2e-9, rtol=0)
+    return propagator, sum(time for _, time in stages)
+
+
+def check_switched_path():
+    for size in (3, 6, 9, 16, 31, 32):
+        for gamma in (0.7, 1.3):
+            cap = 4 * gamma
+            nu = np.sqrt(cap**2 - gamma**2 / 4)
+            pulse = (np.pi - np.arctan(2 * nu / gamma)) / nu
+            deadline = size * np.log(size / 0.1) / (2 * gamma)
+            dwell = (deadline - (size - 1) * pulse) / size
+            K, elapsed = routed_path(size, 2 * gamma, cap, pulse, dwell, dwell)
+            np.testing.assert_allclose(elapsed, deadline, atol=2e-11, rtol=0)
+
+            # Scalar row recurrence uses no route simulation or matrix exponential.
+            beta = np.exp(-gamma * pulse)
+            alpha = beta * (gamma / cap)**2
+            z2 = np.exp(-2 * gamma * dwell)
+            q = z2
+            outgoing = []
+            for _ in range(size - 1):
+                outgoing.append(beta * q)
+                q = z2 * (alpha * q + beta)
+            rows = np.sum(abs(K)**2, axis=1)
+            np.testing.assert_allclose(rows[0], q, atol=2e-11, rtol=0)
+            np.testing.assert_allclose(sorted(rows[1:]), sorted(outgoing), atol=2e-11, rtol=0)
+
+        for cap in (0.4, 0.5):
+            pulse = 7.0
+            gap = np.pi / cap
+            K, elapsed = routed_path(size, 2, cap, pulse, gap, 0.0)
+            duration = (size - 1) * pulse + (size - 2) * gap
+            np.testing.assert_allclose(elapsed, duration, atol=2e-11, rtol=0)
+            pair = np.array([[-1, -1j * cap], [-1j * cap, 0]])
+            pair_norm = np.linalg.norm(expm(pulse * pair), 2)
+            assert np.linalg.norm(K, 2) <= pair_norm + 2e-11
+    print("24 switched XX paths through N=32 and 4 routed spin channels passed")
+
+
+def check_moving_subspace():
+    # Integrate the normal in the lab frame, without inverting the propagator.
+    rng = np.random.default_rng(3794)
+    nodes, weights = np.polynomial.legendre.leggauss(12)
+    size = 5
+    port = np.eye(size)[:, 0]
+    gamma = 1.0
+    for cap in (0.4, 0.5):
+        c = (gamma - np.sqrt(gamma**2 - 4 * cap**2)) / 2
+        for _ in range(8):
+            K = np.eye(size)
+            normal = port
+            integral = 0.0
+            for _ in range(6):
+                raw = rng.normal(size=K.shape) + 1j * rng.normal(size=K.shape)
+                h = raw + raw.conj().T
+                h *= cap / np.linalg.norm(h, 2)
+                generator = one_particle_generator(h, 2 * gamma)
+                inverse_gen = -generator.conj().T
+                step = 0.65
+                for node, weight in zip(nodes, weights):
+                    v = expm(inverse_gen * (1 + node) * step / 2) @ normal
+                    rate = gamma * np.linalg.norm(v[1:])**2 / np.linalg.norm(v)**2
+                    assert rate <= c + 2e-11
+                    integral += weight * rate * step / 2
+                K = expm(generator * step) @ K
+                normal = expm(inverse_gen * step) @ normal
+            loss = -np.log(np.linalg.svd(K[:, 1:], compute_uv=False)).sum()
+            np.testing.assert_allclose(loss, integral, atol=2e-10, rtol=0)
+
+    # At the double root the isolated pair saturates the angle growth bound.
+    pair = np.array([[-2, -1j], [-1j, 0]])
+    for t in (0.1, 1, 3, 5):
+        second = expm(t * pair)[:, 1]
+        x, y = abs(second)
+        cot_delta = (y + x) / (y - x)
+        deficit = t + np.log(np.linalg.norm(second))
+        np.testing.assert_allclose(cot_delta, 1 + 2 * t, atol=2e-11, rtol=0)
+        expected = 0.5 * np.log(((1 + 2 * t)**2 + 1) / 2)
+        np.testing.assert_allclose(deficit, expected, atol=2e-11, rtol=0)
+    print("16 moving-subspace volume identities and 4 critical pair checks passed")
+
+
+def check_critical_inequalities():
+    # Test the restricted equation directly for a slowly rotating direction.
+    omega, rate, time = 0.02, 0.9, 5
+
+    def equation(t, flat):
+        q = np.array([np.cos(omega * t), np.sin(omega * t)])
+        return (-rate * np.outer(q, q) @ flat.reshape(2, 2)).ravel()
+
+    result = solve_ivp(equation, (0, time), np.eye(2).ravel(), rtol=1e-12, atol=1e-14)
+    assert result.success
+    X = result.y[:, -1].reshape(2, 2)
+    losses = -np.log(np.linalg.svd(X, compute_uv=False))
+    np.testing.assert_allclose(losses.sum(), rate * time, atol=2e-10, rtol=0)
+    assert losses[0] <= np.pi**2 * omega**2 * time + 2e-10
+
+    def truncated(matrix, cutoff):
+        singular = np.linalg.svd(matrix, compute_uv=False)
+        return np.minimum(-np.log(singular), cutoff).sum()
+
+    rng = np.random.default_rng(2870)
+    for size in (3, 6, 9):
+        for cutoff in (0.6, 1.5, 2.5):
+            for _ in range(8):
+                product = np.eye(size)
+                budget = 0.0
+                for j in range(3):
+                    basis, _ = np.linalg.qr(rng.normal(size=(size, size)))
+                    exponents = rng.uniform(0.02, 0.18, size)
+                    exponents[0] = 3 + j / 4
+                    factor = (basis * np.exp(-exponents)) @ basis.T
+                    budget += truncated(factor, cutoff)
+                    product = factor @ product
+                assert truncated(product, cutoff) <= budget + 2e-11
+    print("Rotating projected loss and 72 truncated product inequalities passed")
+
+
 def main():
     check_static_design()
     check_norm_and_perturbations()
     check_full_channels_and_references()
     check_cutoff_witness()
     check_subthreshold_design()
+    check_switched_path()
+    check_moving_subspace()
+    check_critical_inequalities()
 
 
 if __name__ == "__main__":

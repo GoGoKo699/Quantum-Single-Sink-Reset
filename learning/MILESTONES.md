@@ -1,6 +1,6 @@
 # Project understanding map
 
-The 30 milestones form a shared route through the science. The first 12 build the background for complete-channel reset from local loss. The next 18 follow the determinant bound, static construction, sharp cutoff, and precision analysis. The [Watrous bridge](WATROUS_BRIDGE.md) connects the quantum-information foundations to this project.
+The 30 milestones form a shared route through the science. The first 12 build the background for complete-channel reset from local loss. The next 18 follow the determinant bound, static construction, sharp cutoff, precision analysis and switched protocol. The [Watrous bridge](WATROUS_BRIDGE.md) connects the quantum-information foundations to this project.
 
 | Phase | Milestones | Route |
 |---|---|---|
@@ -8,7 +8,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 | Background and preliminaries | [M06](#m06-a-dilation-for-a-vacuum-collision)–[M12](#m12-the-complete-reset-design-problem) | From vacuum collisions to a whole-register task with an external reference. |
 | Narrative and innovation | [M13](#m13-the-fixed-product-of-survival-probabilities)–[M20](#m20-the-coherent-norm-frontier) | From the determinant constraint to the minimum strength of a static scalar revival. |
 | Narrative and innovation | [M21](#m21-the-leading-reset-time)–[M26](#m26-the-optimal-cutoff-profile) | From the leading reset time to the sharp error profile. |
-| Narrative and innovation | [M27](#m27-precision-in-the-coherent-hamiltonian)–[M30](#m30-the-complete-scientific-argument) | Precision, hardware comparisons, finite checks, and the complete argument. |
+| Narrative and innovation | [M27](#m27-precision-in-the-coherent-hamiltonian)–[M30](#m30-the-complete-scientific-argument) | Precision, switched exchange, moving loss directions and the critical delay. |
 
 ## Phase I. Background and preliminaries
 
@@ -38,15 +38,15 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 ### M03 Hopping as a coherent resource
 
-**Central question** How is a static spin chain specified and charged?
+**Central question** How are static and switched spin couplings charged?
 
 **Understanding target** Relate passive, nearest-neighbor XX hopping to a tridiagonal one-particle matrix. Interpret its operator norm as the coherent budget, distinct from the norm on the many-spin space.
 
 **Prerequisites** [M01](#m01-vacuum-and-occupied-states), [M02](#m02-endpoint-loss-and-its-rate)
 
-**Conceptual connection** An operator-norm cap bounds each nearest-neighbor entry. The construction permits a different static coupling pattern for different register sizes and deadlines.
+**Conceptual connection** An operator-norm cap bounds each nearest-neighbor entry. A layer of disjoint bonds has norm equal to its largest hopping magnitude. The number of active bonds can grow without increasing the one-particle norm.
 
-**Canonical sources** [Model](../science/model.md) · [Static spectral design](../science/static-design.md)
+**Canonical sources** [Model](../science/model.md) · [Static spectral design](../science/static-design.md) · [Matching layers](../science/switched-reset.md#route-the-modes-on-a-path)
 
 ### M04 The one-particle propagator
 
@@ -148,11 +148,11 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Central question** What hardware and inputs enter the main comparison?
 
-**Understanding target** Combine an autonomous zero-field chain, one continuous sink, a coherent norm budget, the elapsed time, and a full-register error criterion.
+**Understanding target** Compare static and switched zero-field chains with one continuous sink, a coherent norm budget, the elapsed time, and a full-register error criterion.
 
 **Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M05](#m05-modes-that-survive-the-longest), [M08](#m08-the-fully-occupied-input), [M10](#m10-the-reference-in-a-reset-guarantee), [M11](#m11-the-logarithmic-time-window)
 
-**Conceptual connection** The construction uses static nearest-neighbor couplings. The stronger lower-bound class tests any prescribed deterministic number-conserving quadratic control with the same single loss port.
+**Conceptual connection** The lower-bound class allows long-range hopping. Explain why a time-dependent path that reaches its limit must account for routing while the port continues to decay.
 
 **Canonical sources** [Model](../science/model.md)
 
@@ -262,7 +262,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M09](#m09-reading-a-global-error), [M10](#m10-the-reference-in-a-reset-guarantee), [M11](#m11-the-logarithmic-time-window), [M14](#m14-the-filled-input-bound), [M18](#m18-exact-scalar-attenuation), [M20](#m20-the-coherent-norm-frontier)
 
-**Conceptual connection** The two bounds yield the same leading $`N\ln N/\kappa`$ time even when the comparator can vary its passive Hamiltonian in time.
+**Conceptual connection** Above the static norm threshold the two bounds yield the same leading $`N\ln N/\kappa`$ time even when the comparator can vary its passive Hamiltonian in time.
 
 **Canonical sources** [Complete reset](../science/complete-reset.md)
 
@@ -306,7 +306,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Central question** Can a different allocation beat the cutoff even though it cannot improve the leading time?
 
-**Understanding target** Use the filled input to bound total survival for any competitive strategy. Set aside unusually large survival probabilities and use the determinant to bound the sum of the remaining ones. Below the coherent norm threshold, use a product bound from an exterior power of the propagator instead of the full determinant.
+**Understanding target** Use the filled input to bound total survival for any competitive strategy. Set aside unusually large survival probabilities and use the determinant to bound the sum of the remaining ones. For the static problem below its coherent norm threshold, use a product bound from an exterior power of the propagator instead of the full determinant.
 
 **Prerequisites** [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filled-input-bound), [M22](#m22-the-cutoff-coordinate), [M24](#m24-the-complementary-reference-witness)
 
@@ -322,7 +322,7 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M22](#m22-the-cutoff-coordinate), [M23](#m23-the-reference-aware-upper-profile), [M25](#m25-comparing-unequal-survival-profiles)
 
-**Conceptual connection** When the coherent norm cap is above threshold, exact isotropy attains the profile and the converse allows time-dependent controls. Below threshold, identify the slower deadline from the effective rate and show how a broad pole and narrow revival recover the same profile for the static problem.
+**Conceptual connection** When the coherent norm cap exceeds the static threshold, exact isotropy attains the profile and the converse allows time-dependent controls. Below threshold, identify the slower deadline from the effective rate and show how a broad pole and narrow revival recover the same profile for the static problem.
 
 **Canonical sources** [Cutoff](../science/cutoff.md) · [Weak-coupling reset](../science/weak-coupling-reset.md)
 
@@ -334,42 +334,42 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 **Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M04](#m04-the-one-particle-propagator), [M18](#m18-exact-scalar-attenuation), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile)
 
-**Conceptual connection** A stability estimate concerns the implemented Hamiltonian and its finite-time loss. Exact commensurability describes the ideal design.
+**Conceptual connection** A stability estimate concerns the implemented Hamiltonian and its finite-time loss. The perturbation bound uses repeated static revivals. It supplies no automatic tolerance for pulse timing in a switched schedule.
 
 **Canonical sources** [Coupling precision](../science/precision.md)
 
-### M28 Comparing autonomous reset mechanisms
+### M28 Switched exchange on a path
 
-**Central question** Which physical resource makes the reset faster in this design?
+**Central question** When can the next mode reach the endpoint while the previous mode decays?
 
-**Understanding target** Explain how spatially patterned coherent hopping replaces the bulk dephasing used in another single-sink architecture while keeping the endpoint loss available continuously.
+**Understanding target** Solve for the first zero of the second diagonal entry of the damped pair above $`W=\kappa/4`$. Track a mode through both swap layers and count the decay intervals. Include the port input in the recurrence and explain how the row norms yield the full cutoff. At and below threshold, sum the pair norm bounds and identify the extra linear prefactor at the repeated eigenvalue.
 
-**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M14](#m14-the-filled-input-bound), [M17](#m17-zero-fields-and-bounded-couplings), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time)
+**Prerequisites** [M03](#m03-hopping-as-a-coherent-resource), [M04](#m04-the-one-particle-propagator), [M23](#m23-the-reference-aware-upper-profile), [M26](#m26-the-optimal-cutoff-profile)
 
-**Conceptual connection** A homogeneous chain, a dephased chain, and an engineered coherent chain can have different reset times even when the sink hardware is the same. Each comparison depends on which controls are available.
+**Conceptual connection** A single pair can empty its second site for an excitation initially there while leaving amplitude in the port. Reusing the port with unknown input requires bounding this carryover. Compare the timing and resources with the static path and with distributed dephasing.
 
-**Canonical sources** [Model](../science/model.md) · [Static spectral design](../science/static-design.md)
+**Canonical sources** [Path protocol](../science/switched-reset.md#route-the-modes-on-a-path) · [Damped exchange](../references/RELATED_WORK.md#damped-exchange-and-switching) · [Finite checks](../verification/README.md)
 
-### M29 What finite checks establish
+### M29 A moving subspace and the cost of changing direction
 
-**Central question** Which parts of the theory can an independent computation verify?
+**Central question** Why does a cap on hopping constrain the decay of modes initially orthogonal to the port?
 
-**Understanding target** Relate a resolvent and matrix-exponential check to the static design and a direct spin evolution to the channel construction. Read the cutoff and stability checks within their tested ranges.
+**Understanding target** Follow the normal to their image with the inverse adjoint. Bound its angle to the moving port, derive the projected loss rate and recover the leading time from volume loss. At equality, relate the shortfall from maximal decay to the speed of the projected direction. Explain why the inverse adjoint in this smaller space singles out one heavily damped direction.
 
-**Prerequisites** [M16](#m16-reconstructing-the-tridiagonal-chain), [M18](#m18-exact-scalar-attenuation), [M20](#m20-the-coherent-norm-frontier), [M24](#m24-the-complementary-reference-witness), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian)
+**Prerequisites** [M05](#m05-modes-that-survive-the-longest), [M13](#m13-the-fixed-product-of-survival-probabilities), [M14](#m14-the-filled-input-bound), [M28](#m28-switched-exchange-on-a-path)
 
-**Conceptual connection** Finite agreement tests the assembly of the formulas, normalizations, and examples. The determinant, norm frontier, and cutoff proofs carry the claims to untested sizes.
+**Conceptual connection** The full determinant fixes total logarithmic loss. The restricted determinant tells us how much reaches the other modes. A controller that nearly saturates this second bound has little freedom left to rotate the loss inside the subspace.
 
-**Canonical sources** [Finite checks](../verification/README.md)
+**Canonical sources** [Moving subspace](../science/switched-reset.md#a-moving-subspace-bounds-every-control) · [Concentration](../science/critical-delay.md#concentration-on-one-direction) · [Watrous bridge](WATROUS_BRIDGE.md)
 
 ### M30 The complete scientific argument
 
-**Central question** How does one local dissipative site erase an entire quantum register at the optimal leading rate?
+**Central question** Why does the optimal rate jump and why is a further delay unavoidable at equality?
 
-**Understanding target** Explain the chain from the one-particle loss isometry to the determinant bound, inverse spectral synthesis, full-channel cutoff, and coupling-precision guarantee.
+**Understanding target** Truncate each log singular loss at half the logarithm of the register size. Prove the product bound by counting replaced directions. Combine it with the deficit integrated over an interval to recover the critical second term. Compare the three optimal times with the static thresholds and check which regimes have a proved limiting error profile.
 
-**Prerequisites** [M12](#m12-the-complete-reset-design-problem), [M14](#m14-the-filled-input-bound), [M20](#m20-the-coherent-norm-frontier), [M21](#m21-the-leading-reset-time), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian), [M28](#m28-comparing-autonomous-reset-mechanisms), [M29](#m29-what-finite-checks-establish)
+**Prerequisites** [M20](#m20-the-coherent-norm-frontier), [M26](#m26-the-optimal-cutoff-profile), [M27](#m27-precision-in-the-coherent-hamiltonian), [M28](#m28-switched-exchange-on-a-path), [M29](#m29-a-moving-subspace-and-the-cost-of-changing-direction)
 
-**Conceptual connection** A fixed loss port sets a geometric-mean survival constraint. Static coherent design attains equal attenuation within an explicit norm cost. Below that cost, quantify how concentrating decay in one mode leaves a smaller rate for the modes that control complete reset.
+**Conceptual connection** Finite tests can verify a routed schedule, the volume identity and the singular-value inequalities for specific products. The time laws for all possible controls depend on the analytic converse. Identify the order of limits and the terms still unknown at and below critical damping.
 
-**Canonical sources** [Model](../science/model.md) · [Complete reset](../science/complete-reset.md) · [Static spectral design](../science/static-design.md) · [Cutoff](../science/cutoff.md) · [Weak-coupling reset](../science/weak-coupling-reset.md) · [Coupling precision](../science/precision.md)
+**Canonical sources** [Critical delay](../science/critical-delay.md) · [Switched reset](../science/switched-reset.md) · [Static comparison](../science/weak-coupling-reset.md) · [Finite checks](../verification/README.md)
