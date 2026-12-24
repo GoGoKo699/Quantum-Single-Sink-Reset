@@ -53,12 +53,12 @@ On marked intervals $`\sin\theta`$ is bounded below by $`\sin(\pi/8)`$. Integrat
 
 ## Concentration on one direction
 
-On a marked interval reset the local clock to zero. Let $`X`$ be the propagator of $`-rqq^\dagger`$ started at identity there. The vector $`w=(X^\dagger)^{-1}q(0)`$ obeys $`\dot w=rqq^\dagger w`$. Let $`\psi`$ be the angle between $`w`$ and $`q`$. Normalizing $`w`$ and differentiating the absolute inner product, as for the first moving subspace, gives
+On a marked interval reset the local clock to zero. Let $`X`$ be the propagator of $`-rqq^\dagger`$ started at identity there. The vector $`w=(X^\dagger)^{-1}q(0)`$ obeys $`\dot w=rqq^\dagger w`$. Set $`b=\|w\|`$. Let $`\psi`$ be the angle between $`w`$ and $`q`$. Normalizing $`w`$ and differentiating the absolute inner product, as for the first moving subspace, gives
 
 ```math
 \begin{aligned}
 \dot\psi&\le \sigma-r\sin\psi\cos\psi,\\
-\frac{d}{dt}\ln\|w\|&=r\cos^2\psi .
+\frac{d}{dt}\ln b&=r\cos^2\psi .
 \end{aligned}
 ```
 
@@ -70,7 +70,7 @@ We have $`r\ge1/2`$ on every marked interval. As long as $`\psi\le\pi/4`$, we ha
 
 Break the integral into unit windows back from $`t`$ and apply Cauchy–Schwarz on each. The result is at most $`\sqrt{C\eta}/(1-e^{-1/\pi})`$. Choose $`\eta`$ so this is strictly below $`\pi/4`$. Continuity rules out a first crossing, so the estimate holds on the whole interval. Cauchy–Schwarz with the exponential weight followed by integration in $`t`$ also yields $`\int\psi^2\le\pi^2\int\sigma^2`$.
 
-For a contraction let a singular value $`s_i`$ have logarithmic loss $`-\ln s_i`$. The largest such loss of $`X`$ is at least $`\ln\|w\|`$ since the initial vector has unit norm. The sum of all losses is $`\int r`$. All except the largest therefore sum to at most
+For a contraction let a singular value $`s_i`$ have logarithmic loss $`-\ln s_i`$. The largest such loss of $`X`$ is at least $`\ln b`$ since the initial vector has unit norm. The sum of all losses is $`\int r`$. All except the largest therefore sum to at most
 
 ```math
 \int r\sin^2\psi\,dt\le\pi^2\int\sigma^2\,dt.
