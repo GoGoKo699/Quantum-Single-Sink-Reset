@@ -1,32 +1,51 @@
 # Quantum Single-Sink Reset
 
-**How fast can one lossy endpoint reset a whole quantum register?** An engineered nearest-neighbor XX chain reaches the optimal reset time with one continuously active vacuum sink. Above a threshold in coherent coupling strength it gives every mode the same attenuation. Below the threshold, one mode takes a finite share of the available decay and the other modes attenuate together at a slower rate.
+**How fast can one lossy endpoint empty an entire spin chain?** Switching the exchange couplings lets a nearest-neighbor XX path reach the speed limit for any deterministic passive quadratic controller, even one with long-range hopping. The leading reset rate doubles as the available coupling crosses a sharp threshold.
 
-Let $`\kappa`$ be the endpoint occupation-decay rate. With sufficient coherent strength, at fixed half-diamond error $`0\lt\epsilon\lt1`$, the optimal reset time for $`N`$ spins is
+Keep the endpoint occupation-loss rate $`\kappa\gt0`$, the one-particle operator-norm cap $`W\gt0`$ and the target error $`0\lt\epsilon\lt1`$ fixed as the number $`N`$ of spins grows. Reset sends every input to vacuum and preserves the state of any external reference. Error is half the diamond distance to that ideal channel.
+
+## What switching buys
+
+The [optimal time with switching](science/switched-reset.md) depends on whether a damped exchange pulse can transfer the entire surviving amplitude of an incoming mode to the endpoint. Write $`R=\lim_{N\to\infty}N\ln N/T^*(\epsilon)`$ for the asymptotic rate.
+
+| Coupling cap | Leading rate R | Optimal time at fixed error |
+|---|---|---|
+| $`W\lt\kappa/4`$ | $`\kappa/2-\sqrt{\kappa^2/4-4W^2}`$ | $`(N/R)\ln N+O(N)`$ |
+| $`W=\kappa/4`$ | $`\kappa/2`$ | $`(N/R)(\ln N+2\ln\ln N)+O(N)`$ |
+| $`W\gt\kappa/4`$ | $`\kappa`$ | $`(N/R)\ln N+O(N)`$ |
+
+**The protocol** couples the first two sites, isolates the endpoint while it decays, and uses two layers of disjoint exchanges on the rest of the path to bring a fresh mode to site 2. After $`N-1`$ pulses, every initially off-port mode has met the endpoint once. The sink stays on throughout. Transport time is included. The construction needs calibrated switching and no measurements, ancillary spins or extra dissipators.
+
+At critical damping, the [extra delay](science/critical-delay.md) is unavoidable. A controller approaching the maximum decay rate has little freedom left to change which mode decays. Above threshold, a pulse of finite duration empties the incoming site exactly for an excitation initially there. The optimum error tends to $`\sqrt{1-e^{-\lambda}}`$ at time $`N\ln(N/\lambda)/\kappa`$ for fixed $`\lambda\gt0`$. Thus
 
 ```math
-t_N^*(\epsilon)=\frac{N}{\kappa}
+T^*(\epsilon)=\frac{N}{\kappa}
 \left[\ln N-\ln\bigl(-\ln(1-\epsilon^2)\bigr)\right]
-+o(N/\kappa).
++o(N).
 ```
 
-The lower bound allows deterministic time-dependent number-conserving quadratic controls with the same single sink. Static couplings on a path achieve it with a fixed one-particle norm cap $`W\gt\kappa/\pi`$. The half-diamond error includes inputs entangled with an external reference.
+The exact order-$`N`$ offsets at and below threshold remain open. These limits hold at a fixed cap. The time to the first zero of the pair amplitude diverges on approach from above.
 
-For a fixed weaker cap $`0\lt W\lt\kappa/\pi`$, the same sharp cutoff holds among static Hamiltonians with $`\kappa`$ in the time formula replaced by the effective rate $`2c`$, where
+## What fixed couplings can do
+
+An engineered static path attains the full cutoff above $`\kappa/\pi`$. For $`\kappa/4\lt W\lt\kappa/\pi`$, switching is strictly faster than **every** static design at the same cap. For any fixed $`0\lt W\lt\kappa/\pi`$, the optimal static time follows the same sharp formula with $`\kappa`$ replaced by $`2c_{\mathrm{s}}`$, where
 
 ```math
-\frac{c}{W}+\arctan\frac{\kappa/2-c}{W}=\frac{\pi}{2},
-\qquad 0\lt c\lt\kappa/2.
+\begin{aligned}
+\frac{c_{\mathrm{s}}}{W}
++\arctan\frac{\kappa/2-c_{\mathrm{s}}}{W}&=\frac{\pi}{2},\\
+0\lt c_{\mathrm{s}}&\lt\kappa/2 .
+\end{aligned}
 ```
 
-In the strong-loss limit the effective rate is asymptotic to $`4W^2/\kappa`$. Increasing the sink strength at fixed weak hopping slows complete reset. The limiting error profile remains $`\sqrt{1-e^{-\lambda}}`$ at time $`N\ln(N/\lambda)/(2c)`$.
+At fixed weak hopping the effective rate is asymptotic to $`4W^2/\kappa`$ in the strong-loss limit. Increasing the sink strength can slow the reset.
 
 | Result | What determines it |
 |---|---|
-| [Optimal reset cutoff](science/cutoff.md) | At time $`N\ln(N/\lambda)/\kappa`$ for fixed $`\lambda\gt0`$, the optimal error tends to $`\sqrt{1-e^{-\lambda}}`$. A number-conserving reference witness gives the matching lower bound. |
-| [Cutoff with weaker coherent coupling](science/weak-coupling-reset.md) | An engineered broad mode and a narrow revival recover the sharp reference-aware profile below the equal-attenuation norm threshold. |
+| [Unrestricted reset cutoff](science/cutoff.md) | At time $`N\ln(N/\lambda)/\kappa`$ for fixed $`\lambda\gt0`$, the optimal error tends to $`\sqrt{1-e^{-\lambda}}`$. A number-conserving reference witness gives the matching lower bound. |
+| [Static cutoff with weaker coupling](science/weak-coupling-reset.md) | An engineered broad mode and a narrow revival recover the sharp reference-aware profile below the equal-attenuation norm threshold. |
 | [Exact norm for equal attenuation](science/static-design.md) | The minimum one-particle Hamiltonian norm at a given exact attenuation time is attained by a real, zero-field path with equally spaced real parts of the dissipative eigenvalues. |
-| [Coupling precision](science/precision.md) | For a fixed norm-to-loss ratio, coherent errors of norm $`o(\kappa/N)`$ preserve the leading time. Errors of norm $`o(\kappa/(N\ln N))`$ preserve the cutoff for the repeated-revival design. |
+| [Coupling precision](science/precision.md) | For the static repeated-revival design above $`\kappa/\pi`$, coherent errors of norm $`o(\kappa/N)`$ preserve the leading time. Errors of norm $`o(\kappa/(N\ln N))`$ preserve its cutoff. |
 
 The [noise-assisted chain](https://github.com/GoGoKo699/Noise-Assisted-Fermionic-Reset) reaches the same leading order through weak dephasing at every site. Here the engineered exchange couplings alone spread the loss. The [related-work account](references/RELATED_WORK.md) separates the inherited inverse spectral and determinant arguments from the reset construction and its converse.
 
@@ -36,7 +55,7 @@ Start with the [model and resources](science/model.md). Follow the [science over
 
 ## Learn the project
 
-The educational anchor is John Watrous’s *The Theory of Quantum Information* (2018). The [Watrous bridge](learning/WATROUS_BRIDGE.md) connects singular values, channel dilations, and quantum distinguishability to the reset problem. The [30-milestone map](learning/MILESTONES.md) follows those ideas through the static design and cutoff proof.
+The educational anchor is John Watrous’s *The Theory of Quantum Information* (2018). The [Watrous bridge](learning/WATROUS_BRIDGE.md) connects singular values, channel dilations, and quantum distinguishability to the reset problem. The [30-milestone map](learning/MILESTONES.md) follows those ideas through static design, switched control and the critical delay.
 
 ## Reproduce the finite checks
 
@@ -47,7 +66,7 @@ python -m pip install -r verification/requirements.txt
 OPENBLAS_NUM_THREADS=1 python verification/check.py
 ```
 
-The [verification guide](verification/README.md) describes the spectral, full spin, reference, and perturbation checks and their finite-size coverage.
+The [verification guide](verification/README.md) describes the switched-path, moving-subspace, spectral, full spin, reference and perturbation checks and their finite-size coverage.
 
 ## Purpose and contact
 

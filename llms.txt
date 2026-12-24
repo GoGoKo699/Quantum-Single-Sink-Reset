@@ -1,11 +1,13 @@
 # Quantum Single-Sink Reset
 
-> A static nearest-neighbor XX chain with one endpoint vacuum sink reaches the optimal complete-channel reset cutoff over deterministic number-conserving quadratic controls at the same sink rate.
+> A single continuously active vacuum sink resets a register at a rate set by its coherent control budget. The switched nearest-neighbor optimum jumps at κ/4. Static hopping has a distinct threshold κ/π.
 
 ## Science
 
 - [Overview](science/README.md) connects the construction, full spin channel, resource limit, and cutoff.
 - [Model](science/model.md) specifies the spin register, sink normalization, Hamiltonian norm, deadline, and half-diamond error.
+- [Switched path](science/switched-reset.md) gives the time-dependent optimum under a fixed one-particle norm cap, including a nearest-neighbor schedule and the full cutoff above κ/4.
+- [Critical delay](science/critical-delay.md) proves the extra logarithmic term at equality using moving loss directions and truncated log singular values.
 - [Static design](science/static-design.md) gives the inverse spectral construction and exact norm threshold for equal attenuation at a specified time.
 - [Complete-reset proof](science/complete-reset.md) gives the Fock dilation in ordinary spin tensor factors, the determinant lower bound, and the reference-aware upper bound.
 - [Cutoff proof](science/cutoff.md) derives the reference witness and the matching lower bound for arbitrary deterministic time-dependent quadratic hopping.
@@ -19,4 +21,4 @@
 - [30 milestones](learning/MILESTONES.md) gives the shared learning path.
 - [Finite checks](verification/README.md) gives installation, commands, and coverage.
 
-The occupation-loss rate κ is twice the endpoint amplitude-loss rate. Keep exact isotropy, optimal asymptotic half-diamond error, and finite-size verification separate. The unrestricted cutoff theorem compares deterministic number-conserving quadratic controls. The low-norm cutoff theorem compares static controls under the same one-particle norm cap.
+The occupation-loss rate κ is twice the endpoint amplitude-loss rate. Keep exact isotropy, optimal asymptotic half-diamond error, and finite-size verification separate. The unrestricted cutoff theorem compares deterministic number-conserving quadratic controls. The static low-norm cutoff uses a different effective rate. For bounded time-dependent control at and below κ/4 the exact order-N shift remains open.

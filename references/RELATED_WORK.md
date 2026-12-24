@@ -14,6 +14,12 @@ Zhan and coauthors connect the non-Hermitian spectrum of quasi-free generators t
 
 Vernier analyzes cutoff in open quadratic fermion chains with dissipators in the bulk. The [cutoff here](../science/cutoff.md) is a complete-channel optimization at fixed action of one continuously active endpoint sink. Its lower bound uses an explicit reference purifying occupation statistics in singular modes. [Vernier, *Mixing times and cutoffs in open quadratic fermionic systems*](https://arxiv.org/abs/2004.11788)
 
+## Damped exchange and switching
+
+[Zhou et al., *Rapid and unconditional parametric reset protocol for tunable superconducting qubits*](https://doi.org/10.1038/s41467-021-26205-y) analyze and implement tunable qubit–resonator exchange. Their two-mode dynamics give the boundary at coupling $`\kappa/4`$ for resonator population decay rate $`\kappa`$. The sustained pair has an envelope rate that saturates at $`\kappa/2`$. They also use the first population minimum of the underdamped exchange. These features of a single pulse underlie the [switched protocol](../science/switched-reset.md#above-threshold).
+
+Here all modes including the port may initially be occupied and entangled with a reference. One must account for what survives **in the port** from every earlier pulse. A path of disjoint exchange layers moves the other modes during port decay. Accounting for all intervals gives a whole-register rate of $`\kappa`$ above threshold. A separate bound on the rotation of the damped direction explains why even deterministic nonlocal control has at most half that rate at equality, with an additional [critical delay](../science/critical-delay.md). This comparison uses an ideal continuously damped spin endpoint and calibrated hopping. It makes no error prediction for a particular transmon device.
+
 ## Strong loss and resonance widths
 
 Celardo and Kaplan study resonance-width redistribution and transmission through one-dimensional potential barriers using a non-Hermitian Hamiltonian. The separation into broad and long-lived modes is inherited physics. In the [weak-coupling reset](../science/weak-coupling-reset.md) result, the coherent operator-norm cap limits the total width available to the narrow modes. The new quantity is the exact effective rate for whole-register, reference-aware reset optimized over all static Hamiltonians under a fixed single-sink norm cap. [Celardo and Kaplan, *Superradiance transition in one-dimensional nanostructures*](https://arxiv.org/abs/0901.0305)
