@@ -364,6 +364,8 @@ The 30 milestones form a shared route through the science. The first 12 build th
 
 ### M30 The complete scientific argument
 
+**Application.** Identify the retained singular values in the vacuum dilation. Compare a filled input with the isometry that loses every mode. [Check the argument](../science/two-sink-reset.md).
+
 **Central question** Why does the optimal rate jump and why is a further delay unavoidable at equality?
 
 **Understanding target** Truncate each log singular loss at half the logarithm of the register size. Prove the product bound by counting replaced directions. Combine it with the deficit integrated over an interval to recover the critical second term. Compare the three optimal times with the static thresholds and check which regimes have a proved limiting error profile.
