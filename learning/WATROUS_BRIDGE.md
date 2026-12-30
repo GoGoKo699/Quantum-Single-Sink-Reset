@@ -163,3 +163,7 @@ To see where the changing directions enter, let $`x`$ be an initial mode orthogo
 ```
 
 identifies a normal to the evolved subspace. Following this normal reveals how much decay the other modes can receive. At critical damping, keeping that rate large restricts how fast the projected port direction can turn. This is the extra information the full determinant misses. [Moving subspace](../science/switched-reset.md#a-moving-subspace-bounds-every-control) · [Milestones 28–30](MILESTONES.md#m28-switched-exchange-on-a-path)
+
+## Two losses reset the entire chain
+
+Read John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge, 2018, §§1.1.3, 2.2.2 and 3.3.1–3.3.3. Identify the retained singular values in the vacuum dilation. Compare a filled input with the isometry that loses every mode. Then follow the [joint argument](../science/two-sink-reset.md).

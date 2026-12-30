@@ -68,6 +68,12 @@ OPENBLAS_NUM_THREADS=1 python verification/check.py
 
 The [verification guide](verification/README.md) describes the switched-path, moving-subspace, spectral, full spin, reference and perturbation checks and their finite-size coverage.
 
+## Two losses reset the entire chain
+
+Two adjacent vacuum sinks reset every fermionic input, including correlations with a reference, in optimal time of order N^(5/2) at fixed error. Counting large resolvent responses controls all occupied modes together.
+
+[Derivation](science/two-sink-reset.md) · [Sparse-Fermion-Cooling](https://github.com/GoGoKo699/Sparse-Fermion-Cooling)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
